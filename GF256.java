@@ -4,7 +4,7 @@ public class GF256 {
     static int[] EXP = new int[256];
     static int[] LOG = new int[256];
 
-    static void init() {
+    static public void init() {
         int x = 1;
         for (int i = 0; i < 255; i++) {
             EXP[i] = x;

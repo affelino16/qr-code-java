@@ -4,7 +4,7 @@ En QR-kodgenerator skriven helt utan bibliotek. Varje steg, från text till ett 
 
 Målet är att förstå hur en QR-kod faktiskt fungerar, inte bara att generera en.
 
-> **Status:** pågående. Kodning, felkorrigering och funktionsmönster är klara och testade (68/68 tester). Datan placeras och maskas, men formatinformationen skrivs inte ut än och det finns inget `main`-program som ritar en färdig kod.
+> **Status:** fungerar. `QrMatrix.generate(text)` bygger en färdig, skannbar QR-kod, och `QrFrame` visar den i ett fönster och kan spara den som PNG. Kodning, felkorrigering och funktionsmönster är testade (68/68 tester). Masken är alltid mask 0.
 
 ## Hur en QR-kod byggs, och var det sker i koden
 
@@ -19,23 +19,26 @@ Projektet gör **version 1** (21×21 rutor), **byte-läge** (UTF-8) och **felkor
 | 5. Matrisen | `QrMatrix` | Ritar de tre finder-mönstren med separatorer, timing-linjerna och den mörka modulen, och reserverar plats för formatinformationen. Kvar blir exakt 208 rutor för data. |
 | 6. Dataplacering | `QrMatrix.placeData` | Lägger meddelandets 208 bitar i sicksack, två kolumner i taget, omväxlande uppåt och nedåt från nedre högra hörnet. Reserverade rutor hoppas över. |
 | 7. Mask | `QrMatrix.applyMask` | Mask 0: växlar varje ruta där `(rad + kolumn) % 2 == 0`. |
-| 8. Formatbitar | `QrMatrix.computeFormatBits` | BCH-kod för nivå och mask, XOR med `0x5412`. *Räknas ut men skrivs inte in i matrisen än.* |
+| 8. Formatbitar | `QrMatrix.computeFormatBits`, `drawFormat` | BCH-kod för nivå och mask, XOR med `0x5412`. De 15 bitarna skrivs in på båda ställena i matrisen. |
+| 9. Hela kedjan | `QrMatrix.generate` | Kör steg 2–8 i ordning och returnerar en färdig matris. |
+| 10. Visning | `QrFrame` | Swing-fönster: skriv en text, se koden (med 4 rutors quiet zone) och spara den som PNG. |
 
-## Köra testerna
+## Bygga och köra
 
 Kräver en JDK (Java 8 eller senare). Stå i repots rotmapp:
 
 ```sh
-javac -d out *.java
-java -cp out QrCode.Test
+make run                          # kompilera och kör testerna
+java -cp classes QrCode.QrFrame   # öppna fönstret
+make clean                        # ta bort kompilerade filer
 ```
 
-Utskriften visar varje test och slutar med `68 ok, 0 fel`. `print()` ritar matrisen i terminalen.
+Testerna slutar med `68 ok, 0 fel`. `print()` ritar matrisen i terminalen.
 
 ## Kvar att göra
 
-- [ ] Skriva in formatbitarna på båda ställena i matrisen
-- [ ] Tester för `placeData`, `applyMask` och `computeFormatBits`
-- [ ] Ett `Main` som tar en text och skriver ut en färdig, skannbar QR-kod
+- [x] Skriva in formatbitarna på båda ställena i matrisen
+- [ ] Tester för `placeData`, `applyMask`, `computeFormatBits` och `drawFormat`
+- [x] Ett program som tar en text och visar en färdig, skannbar QR-kod (`QrFrame`)
 - [ ] Välja den bästa av de 8 maskerna med straffpoängsreglerna
-- [ ] Exportera till PNG
+- [x] Exportera till PNG

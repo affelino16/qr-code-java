@@ -2,7 +2,7 @@ package QrCode;
 
 public class ReedSolomon {
 
-    static int[] generator(int degree) {
+    static public int[] generator(int degree) {
         int[] g = {1};
         for (int i = 0; i < degree; i++) {
             int[] ng = new int[g.length + 1];
@@ -17,7 +17,7 @@ public class ReedSolomon {
         return g;
     }
 
-    static int[] computeEC(int[] data, int degree) {
+    static public int[] computeEC(int[] data, int degree) {
         int[] gen = generator(degree);
         int[] rest = new int[degree];
         for (int d : data) {
@@ -34,7 +34,7 @@ public class ReedSolomon {
         return rest;
     }
 
-    static int[] buildMessage(int[] data, int[] ec) {
+    static public int[] buildMessage(int[] data, int[] ec) {
         int[] msg = new int[26];
 
         for (int i = 0; i < data.length; i++) {
