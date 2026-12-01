@@ -28,12 +28,17 @@ Projektet gör **version 1** (21×21 rutor), **byte-läge** (UTF-8) och **felkor
 Kräver en JDK (Java 8 eller senare). Stå i repots rotmapp:
 
 ```sh
-make run                          # kompilera och kör testerna
-java -cp classes QrCode.QrFrame   # öppna fönstret
-make clean                        # ta bort kompilerade filer
+make        # kompilera till classes/
+make run    # öppna QR-fönstret (QrFrame)
+make test   # kör testerna
+make clean  # ta bort kompilerade filer
 ```
 
 Testerna slutar med `68 ok, 0 fel`. `print()` ritar matrisen i terminalen.
+
+## Om AI
+
+Fönstret i `QrFrame` är gjort med hjälp av AI.
 
 ## Kvar att göra
 

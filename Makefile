@@ -3,9 +3,10 @@ JAVA    = java
 OUT     = classes
 PKG     = QrCode
 SOURCES = $(wildcard *.java)
-MAIN    = $(PKG).Test
+MAIN    = $(PKG).QrFrame
+TEST    = $(PKG).Test
 
-.PHONY: all run clean
+.PHONY: all run test clean
 
 all: $(OUT)/.compiled
 
@@ -16,6 +17,9 @@ $(OUT)/.compiled: $(SOURCES)
 
 run: all
 	$(JAVA) -cp $(OUT) $(MAIN)
+
+test: all
+	$(JAVA) -cp $(OUT) $(TEST)
 
 clean:
 	rm -rf $(OUT)
